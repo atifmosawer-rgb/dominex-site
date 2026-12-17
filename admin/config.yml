@@ -14,5 +14,10 @@ collections:
         label: "Homepage"
         file: "content/homepage.yml"
         fields:
-          - { label: "Main Heading", name: "heading", widget: "string" }
-          - { label: "Introduction", name: "introduction", widget: "text" }
+          - label: "Main Heading"
+            name: "heading"
+            widget: "string"
+
+          - label: "Introduction"
+            name: "introduction"
+            widget: "text"
