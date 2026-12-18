@@ -448,5 +448,27 @@ function r(){var k=location.hash.slice(1);if(k==='equipment'){h.hidden=true;e.hi
 h.hidden=false;e.hidden=true;var t=k&&document.getElementById(k);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
 window.addEventListener('hashchange',r);r()})();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script>
+fetch('/content/homepage.yml')
+  .then(response => {
+    if (!response.ok) throw new Error('Could not load homepage content');
+    return response.text();
+  })
+  .then(text => {
+    const content = jsyaml.load(text);
+
+    if (content.heading) {
+      document.getElementById('hero-heading').textContent = content.heading;
+    }
+
+    const introduction = document.querySelector('#home p');
+    if (content.introduction && introduction) {
+      introduction.textContent = content.introduction;
+    }
+  })
+  .catch(error => console.error('CMS content error:', error));
+</script>
+
 </body>
 </html>
