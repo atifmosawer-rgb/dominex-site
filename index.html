@@ -466,6 +466,15 @@ fetch('/content/homepage.yml')
     if (content.introduction && introduction) {
       introduction.textContent = content.introduction;
     }
+   const heroHeading = document.getElementById('hero-visual-heading');
+if (content.hero_visual_heading && heroHeading) {
+  heroHeading.innerHTML = content.hero_visual_heading.replace(/\n/g, '<br/>');
+}
+
+const heroSubtitle = document.getElementById('hero-visual-subtitle');
+if (content.hero_visual_subtitle && heroSubtitle) {
+  heroSubtitle.textContent = content.hero_visual_subtitle;
+}
   })
   .catch(error => console.error('CMS content error:', error));
 </script>
