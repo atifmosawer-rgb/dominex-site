@@ -1,3 +1,4 @@
+
 backend:
   name: turbo-github
   turbo_site_id: 20890604-78e5-40c2-b6ab-280a3133ebb0
@@ -23,4 +24,12 @@ collections:
 
           - label: "Hero Kicker"
             name: "hero_kicker"
+            widget: "string"
+
+          - label: "Hero Image Heading"
+            name: "hero_visual_heading"
+            widget: "string"
+
+          - label: "Hero Image Subtitle"
+            name: "hero_visual_subtitle"
             widget: "string"
